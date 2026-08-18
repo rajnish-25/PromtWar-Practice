@@ -1,0 +1,203 @@
+import { Resource } from '../types';
+
+/**
+ * Generates fresh initial seed data with dynamic expiry timestamps
+ * so items never appear expired when the application starts or is reset.
+ */
+export function generateInitialResources(): Resource[] {
+  const now = Date.now();
+  const MINUTE = 60 * 1000;
+  const HOUR = 60 * MINUTE;
+
+  return [
+    {
+      id: 'res-1',
+      title: 'Leftover Artisan Pizza & Garlic Knots',
+      description: '3 large boxes of fresh vegetarian and margherita pizzas from the CS Hackathon opening lunch. Untouched in warmers.',
+      category: 'FOOD',
+      quantity: 18,
+      unit: 'slices',
+      zone: 'STUDENT_UNION',
+      roomDetails: '2nd Floor - Multipurpose Room 204',
+      radarCoords: { x: 52, y: 48 },
+      imageUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 15 * MINUTE,
+      expiresAt: now + 45 * MINUTE, // 45 mins left (Urgent!)
+      status: 'AVAILABLE',
+      tags: ['pizza', 'lunch', 'vegetarian', 'snacks', 'hot food'],
+      donorName: 'ACM Student Chapter'
+    },
+    {
+      id: 'res-2',
+      title: 'Calculus: Early Transcendentals (8th Ed)',
+      description: 'Hardcover textbook in great condition. Minimal highlighting. Essential for MATH 101/102.',
+      category: 'BOOKS',
+      quantity: 2,
+      unit: 'copies',
+      zone: 'SCIENCE_HUB',
+      roomDetails: 'Math Department Library - Shelf B3',
+      radarCoords: { x: 78, y: 25 },
+      imageUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 2 * HOUR,
+      expiresAt: now + 3 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['math', 'calculus', 'textbook', 'stem', 'study'],
+      donorName: 'Prof. Henderson Office'
+    },
+    {
+      id: 'res-3',
+      title: 'Tri-Fold Foam Poster Boards & Sharpies',
+      description: 'Brand new white presentation boards and multi-color permanent markers left over from the engineering fair.',
+      category: 'EVENT',
+      quantity: 8,
+      unit: 'boards',
+      zone: 'NORTH_QUAD',
+      roomDetails: 'Design Studio Lab 12',
+      radarCoords: { x: 30, y: 22 },
+      imageUrl: 'https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 45 * MINUTE,
+      expiresAt: now + 5 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['poster', 'presentation', 'markers', 'stationery', 'crafts'],
+      donorName: 'Design Society'
+    },
+    {
+      id: 'res-4',
+      title: 'Assorted Pastel Highlighters & Gel Pen Sets',
+      description: 'Unopened boxes of 12-pack dual-tip pastel highlighters and quick-drying black gel pens.',
+      category: 'STATIONERY',
+      quantity: 15,
+      unit: 'packs',
+      zone: 'SOUTH_CAMPUS',
+      roomDetails: 'Main Library 1st Floor Helpdesk',
+      radarCoords: { x: 25, y: 75 },
+      imageUrl: 'https://images.unsplash.com/photo-1585336261026-7f0980cf71eb?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 30 * MINUTE,
+      expiresAt: now + 8 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['pens', 'highlighters', 'stationery', 'notes', 'study'],
+      donorName: 'Campus Bookstore Surplus'
+    },
+    {
+      id: 'res-5',
+      title: 'Fresh Catering Sandwiches & Fruit Bowls',
+      description: 'Individual packaged turkey & vegan wraps, fresh fruit salad cups, and sparkling water from Dean’s faculty mixer.',
+      category: 'FOOD',
+      quantity: 12,
+      unit: 'meals',
+      zone: 'STUDENT_UNION',
+      roomDetails: 'Executive Lounge Terrace',
+      radarCoords: { x: 60, y: 55 },
+      imageUrl: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 20 * MINUTE,
+      expiresAt: now + 25 * MINUTE, // 25 mins left (Critical Urgency!)
+      status: 'AVAILABLE',
+      tags: ['sandwiches', 'wraps', 'fruit', 'lunch', 'vegan'],
+      donorName: 'University Event Services'
+    },
+    {
+      id: 'res-6',
+      title: 'Organic Chemistry Molecular Model Kit',
+      description: 'Full 240-piece ball-and-stick molecular model kit with link removers. Clean and complete.',
+      category: 'OTHER',
+      quantity: 3,
+      unit: 'kits',
+      zone: 'SCIENCE_HUB',
+      roomDetails: 'Chemistry Hall Room 310',
+      radarCoords: { x: 85, y: 35 },
+      imageUrl: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 1 * HOUR,
+      expiresAt: now + 4 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['chemistry', 'stem', 'molecular', 'lab', 'models'],
+      donorName: 'Pre-Med Peer Tutors'
+    },
+    {
+      id: 'res-7',
+      title: 'Arduino Uno R3 Starter Kits & Jumper Wires',
+      description: 'Microcontroller learning kits with breadboards, sensors, and resistors for robotics or IoT projects.',
+      category: 'OTHER',
+      quantity: 4,
+      unit: 'sets',
+      zone: 'SCIENCE_HUB',
+      roomDetails: 'Makerspace Workstation 4',
+      radarCoords: { x: 72, y: 15 },
+      imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 3 * HOUR,
+      expiresAt: now + 6 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['arduino', 'electronics', 'hardware', 'coding', 'makerspace'],
+      donorName: 'Robotics Club'
+    },
+    {
+      id: 'res-8',
+      title: 'Grid Spiral Notebooks & Sticky Note Packs',
+      description: 'Heavyweight dotted and grid rule notebooks (80 sheets each) plus colorful index tab flags.',
+      category: 'STATIONERY',
+      quantity: 20,
+      unit: 'notebooks',
+      zone: 'NORTH_QUAD',
+      roomDetails: 'Architecture Building B1 Lobby',
+      radarCoords: { x: 38, y: 30 },
+      imageUrl: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 50 * MINUTE,
+      expiresAt: now + 10 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['notebooks', 'paper', 'stationery', 'drawing', 'study'],
+      donorName: 'Architecture Guild'
+    },
+    {
+      id: 'res-9',
+      title: 'Assorted Energy Bars & Electrolyte Drinks',
+      description: 'Sealed boxes of Clif Bars, granola pouches, and citrus hydration packs from the intramural sports tournament.',
+      category: 'FOOD',
+      quantity: 30,
+      unit: 'items',
+      zone: 'STUDENT_UNION',
+      roomDetails: 'Recreation Center Reception Desk',
+      radarCoords: { x: 45, y: 62 },
+      imageUrl: 'https://images.unsplash.com/photo-1622484214774-672ceebf442f?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 10 * MINUTE,
+      expiresAt: now + 90 * MINUTE,
+      status: 'AVAILABLE',
+      tags: ['snacks', 'drinks', 'energy bar', 'sports', 'food'],
+      donorName: 'Intramural Athletics'
+    },
+    {
+      id: 'res-10',
+      title: 'Acrylic Paints Set & Stretched Canvases (8x10)',
+      description: 'Set of 24 vibrant acrylic paint tubes with 4 blank primed cotton canvases for art projects or relaxation.',
+      category: 'EVENT',
+      quantity: 5,
+      unit: 'bundles',
+      zone: 'SOUTH_CAMPUS',
+      roomDetails: 'Fine Arts Complex Room 108',
+      radarCoords: { x: 18, y: 68 },
+      imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 2 * HOUR,
+      expiresAt: now + 7 * HOUR,
+      status: 'AVAILABLE',
+      tags: ['paint', 'art', 'canvas', 'creative', 'colors'],
+      donorName: 'Visual Arts Department'
+    },
+    {
+      id: 'res-11',
+      title: 'TI-84 Plus CE Graphing Calculator',
+      description: 'Rechargeable color graphing calculator with USB charger. Reset and ready for exam preparation.',
+      category: 'BOOKS',
+      quantity: 1,
+      unit: 'device',
+      zone: 'SCIENCE_HUB',
+      roomDetails: 'Engineering Tutoring Center',
+      radarCoords: { x: 80, y: 42 },
+      imageUrl: 'https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?w=600&auto=format&fit=crop&q=80',
+      postedAt: now - 3 * HOUR,
+      expiresAt: now + 6 * HOUR,
+      status: 'CLAIMED',
+      tags: ['calculator', 'math', 'engineering', 'exam', 'electronics'],
+      donorName: 'Peer Tutoring Network',
+      claimedBy: 'Samantha K.',
+      claimedAt: now - 20 * MINUTE
+    }
+  ];
+}
